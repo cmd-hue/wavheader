@@ -1,0 +1,81 @@
+:root{
+  --bg:#f7f7f6;
+  --card:#ffffff;
+  --accent:#0b6d44;
+  --muted:#666;
+  --danger:#c23b2b;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background:var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+#app{
+  width:100%;
+  max-width:520px;
+  background:var(--card);
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  padding:18px;
+  display:grid;
+  gap:12px;
+  align-items:center;
+}
+#dropZone{
+  border:2px dashed #ddd;
+  border-radius:10px;
+  padding:18px;
+  min-height:120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(250,250,250,0.99));
+  position:relative;
+  touch-action:manipulation;
+}
+#dropZone.drag{
+  border-color:var(--accent);
+  box-shadow:0 6px 18px rgba(11,109,68,0.08);
+}
+#dropZone input[type=file]{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  cursor:pointer;
+}
+#prompt{color:var(--muted); font-size:15px; padding:6px 12px}
+#info{font-size:13px;color:var(--muted);min-height:18px}
+#actions{display:flex;gap:10px;justify-content:center}
+button, a#downloadLink{
+  appearance:none;
+  -webkit-appearance:none;
+  border:0;
+  background:var(--accent);
+  color:white;
+  padding:10px 14px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+button[disabled]{
+  opacity:0.45;
+  pointer-events:none;
+}
+a#downloadLink[hidden]{display:none}
+#info .error{color:var(--danger); font-weight:600}
+@media (max-height:600px){
+  #dropZone{min-height:100px}
+}
